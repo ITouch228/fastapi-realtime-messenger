@@ -37,7 +37,7 @@ openssl pkey -in backend/keys/private.pem -pubout -out backend/keys/public.pem
 docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build --wait
 ```
 
-В `.env` измените `DB_PASSWORD` для реального развёртывания; `COOKIE_SECURE=false` допустим **только для локального HTTP**, а для HTTPS требуется `COOKIE_SECURE=true`. Доступ к приложению: http://localhost:8000; OpenAPI: http://localhost:8000/docs. Диагностика:
+В `.env` измените `DB_PASSWORD` для реального развёртывания; `COOKIE_SECURE=false` допустим **только для локального HTTP**, а для HTTPS требуется `COOKIE_SECURE=true`. Доступ к приложению: http://localhost:8002; OpenAPI: http://localhost:8002/docs. Диагностика:
 
 ```bash
 docker compose -f docker-compose.yml -f docker-compose.prod.yml ps
@@ -137,3 +137,7 @@ python -m unittest discover -s tests -p "test_*.py" -v
 ## Лицензия
 
 Учебный pet-проект с лицензией MIT — см. [LICENSE](LICENSE).
+
+## Стандарт портов LifeOS
+
+Порты хоста `80XY`: X — идентификатор проекта, Y — роль: 1 Mobile/Expo, 2 Backend/API, 3 документация, 4 Web frontend. ITMessage резервирует 8001–8004. Сейчас API и встроенный веб-интерфейс обслуживаются одним backend на 8002; OpenAPI также доступен на 8002/docs. Отдельные Mobile, Docs и Web пока не публикуются. Внутренний Uvicorn остаётся на 8000. При миграции обновите внешние URL и reverse proxy, затем пересоздайте контейнеры без удаления томов.

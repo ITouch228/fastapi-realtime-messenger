@@ -30,7 +30,7 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-    Browser["Браузеры и вкладки"] --> Port["Порт 8000 / Uvicorn master"]
+    Browser["Браузеры и вкладки"] --> Port["Хост 8002 → Uvicorn 8000"]
     subgraph BACK["backend: UVICORN_WORKERS=4"]
         W1["Worker 1<br/>локальные сокеты"]
         W2["Worker 2<br/>локальные сокеты"]
